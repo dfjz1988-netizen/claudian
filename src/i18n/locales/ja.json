@@ -1325,6 +1325,12 @@
       "listModelsFailed": "Antigravity のモデル一覧を取得できませんでした。詳細を確認するにはターミナルで agy models を、ログインするには agy acp --login を実行してください。",
       "updateReminder": "Claudian は agy の最新リリースのみをサポートしており、agy は頻繁に変更されます。常に最新の状態に保ってください："
     },
+    "codebuddy": {
+      "environment": {
+        "name": "CodeBuddy の環境変数",
+        "desc": "CodeBuddy にのみ渡す環境変数です（例: プロキシや CODEBUDDY_HOME の設定）。"
+      }
+    },
     "deepseek": {
       "installation": {
         "desc": "自動検出は dsh を優先し、次に macOS または Windows の Desktop を探します。両方がインストールされている場合、Desktop の .app パスまたは Windows のインストールフォルダーを入力すると選択できます。最初に Desktop を開いて初期設定を完了してください。",

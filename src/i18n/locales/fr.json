@@ -1325,6 +1325,12 @@
       "listModelsFailed": "Impossible de lister les modèles Antigravity. Exécutez agy models dans un terminal pour obtenir les détails. Pour vous connecter, exécutez agy acp --login.",
       "updateReminder": "Claudian ne prend en charge que la dernière version d’agy, qui évolue rapidement. Tenez-le à jour :"
     },
+    "codebuddy": {
+      "environment": {
+        "name": "Variables d’environnement CodeBuddy",
+        "desc": "Variables d’environnement transmises uniquement à CodeBuddy, comme les paramètres de proxy ou CODEBUDDY_HOME."
+      }
+    },
     "deepseek": {
       "installation": {
         "desc": "La détection automatique privilégie dsh, puis cherche Desktop sur macOS ou Windows. Si les deux sont installés, saisissez le chemin .app de Desktop ou son dossier d’installation Windows pour le choisir. Ouvrez d’abord Desktop pour terminer sa configuration.",
