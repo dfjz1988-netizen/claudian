@@ -1284,6 +1284,12 @@
       "listModelsFailed": "Could not list Antigravity models. Run agy models in a terminal for details. To sign in, run agy acp --login.",
       "updateReminder": "Claudian supports only the latest agy release, and agy changes quickly. Keep it up to date:"
     },
+    "codebuddy": {
+      "environment": {
+        "name": "CodeBuddy environment variables",
+        "desc": "Environment variables passed only to CodeBuddy, such as proxy or CODEBUDDY_HOME settings."
+      }
+    },
     "deepseek": {
       "installation": {
         "desc": "Auto prefers dsh, then discovers Desktop on macOS or Windows. To use Desktop when both are installed, enter its .app path or Windows install folder. Open Desktop once to complete setup.",
