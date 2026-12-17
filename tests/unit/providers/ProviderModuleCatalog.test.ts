@@ -16,6 +16,7 @@ describe('built-in ProviderModule catalog', () => {
       'antigravity',
       'claude',
       'codex',
+      'codebuddy',
       'deepseek',
       'grok',
       'opencode',
@@ -59,6 +60,7 @@ describe('built-in ProviderModule catalog', () => {
     const defaultEnabled: Record<string, boolean> = {
       antigravity: false,
       claude: true,
+      codebuddy: false,
       codex: false,
       grok: false,
       opencode: false,
