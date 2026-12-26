@@ -44,7 +44,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream "https://github.com/${UPSTREAM_REPO}.git" || git remote set-url upstream "https://github.com/${UPSTREAM_REPO}.git"
-          git fetch upstream --tags
 
       - name: Resolve target upstream tag
         id: target
@@ -76,10 +75,12 @@ jobs:
         if: steps.target.outputs.exists != 'true' || inputs.force_release == true
         run: |
           TAG="${{ steps.target.outputs.tag }}"
-          if git merge-base --is-ancestor "$TAG" HEAD; then
-            echo "HEAD already contains $TAG; skipping rebase."
+          UPSTREAM_REF="refs/tags/upstream-${TAG}"
+          git fetch --force upstream "refs/tags/${TAG}:${UPSTREAM_REF}"
+          if git merge-base --is-ancestor "$UPSTREAM_REF" HEAD; then
+            echo "HEAD already contains upstream ${TAG}; skipping rebase."
           else
-            if ! git rebase "$TAG"; then
+            if ! git rebase "$UPSTREAM_REF"; then
               git rebase --abort || true
               echo "REBASE_FAILED=true" >> "$GITHUB_ENV"
               exit 1
@@ -91,15 +92,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: '.node-version'
-          cache: 'npm'
+
+      - name: Setup Bun
+        if: steps.target.outputs.exists != 'true' || inputs.force_release == true
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: 'package.json'
 
       - name: Install dependencies, typecheck, test, and build
         if: steps.target.outputs.exists != 'true' || inputs.force_release == true
         run: |
-          npm ci --no-audit --no-fund
-          npx tsc --noEmit
-          npx vitest run tests/unit/providers/ProviderModuleCatalog.test.ts
-          npm run build
+          if [ -f bun.lock ]; then
+            bun ci
+            bun run typecheck
+            bunx vitest run tests/unit/providers/ProviderModuleCatalog.test.ts
+            bun run build
+          else
+            npm ci --no-audit --no-fund
+            npx tsc --noEmit
+            npx vitest run tests/unit/providers/ProviderModuleCatalog.test.ts
+            npm run build
+          fi
 
       - name: Prepare BRAT release assets
         if: steps.target.outputs.exists != 'true' || inputs.force_release == true
@@ -144,6 +157,7 @@ jobs:
 
       - name: Open issue on sync/build failure
         if: failure() && (steps.target.outputs.exists != 'true' || inputs.force_release == true)
+        continue-on-error: true
         run: |
           TAG="${{ steps.target.outputs.tag }}"
           TITLE="Auto-sync failed for upstream ${TAG}"
