@@ -38,6 +38,7 @@ jobs:
         with:
           ref: codebuddy
           fetch-depth: 0
+          token: ${{ secrets.SYNC_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Configure git & upstream remote
         run: |
